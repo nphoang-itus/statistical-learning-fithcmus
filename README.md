@@ -1,6 +1,10 @@
-# Statistical Learning Assignments (FITHCMUS)
+# Statistical Learning Assignments
 
-This repository contains course assignments and exercises for the Statistical Learning course at the Faculty of Information Technology, Ho Chi Minh University of Science (FITHCMUS). The projects cover fundamental concepts in machine learning and deep learning, including practical implementations and experiments.
+A collection of FIT@HCMUS experiments for classification and regression. It includes handwritten-digit classification, CIFAR-10 image classification, and a decision tree for text-based file formats.
+
+![Normalized confusion matrix for the CIFAR-10 CNN with data augmentation](LA3-Cifar/figures/cnn_aug_normalized_confusion_matrix.png)
+
+[CIFAR-10 result tables](LA3-Cifar/results/) · [MNIST result tables](LA2-MNIST/results/) · [Decision tree report](SP2-DecisionTreeClassifier/README.md)
 
 ## Tech Stack
 
@@ -14,37 +18,28 @@ This repository contains course assignments and exercises for the Statistical Le
   <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&amp;logo=scikitlearn&amp;logoColor=white">
 </p>
 
-## Repository Structure
+## Experiments
 
-- **LA1-LogisticRegression/**  
-  Implementation of logistic regression for binary classification.  
-  - Includes configuration, training data, model parameters, and evaluation results.
-  - Example metrics: Accuracy (0.83), Precision (0.78), Recall (0.91), F1-score (0.84).
+| Project | What it covers | Start here |
+| --- | --- | --- |
+| LA1 | Binary logistic regression with feature mapping | [Implementation and metrics](LA1-LogisticRegression/23120264/) |
+| LA2 | Logistic regression and a small neural network on MNIST | [Assignment](LA2-MNIST/assignment.md) |
+| LA3 | MLP, CNN, and CNN with augmentation on CIFAR-10 | [Assignment](LA3-Cifar/assignment.md) and [figures](LA3-Cifar/figures/) |
+| SP1 | Linear regression and exploratory analysis | [Jupyter notebook](SP1-LinearRegression/LinearRegression.ipynb) |
+| SP2 | Decision tree for text-based file format classification | [Pipeline and results](SP2-DecisionTreeClassifier/README.md) |
 
-- **LA2-MNIST/**  
-  Handwritten digit classification on the MNIST dataset using TensorFlow/Keras.  
-  - Implements both Logistic Regression and a simple Neural Network (two hidden layers).
-  - Contains code, trained models, and result summaries.
-  - **Note:** The MNIST data file (`data/mnist.npz`) is not included in this repository due to GitHub's file size limits. To run this lab, download the MNIST dataset file manually:
-    1. Download `mnist.npz`: read [https://stackoverflow.com](https://stackoverflow.com/questions/40690203/how-can-i-import-the-mnist-dataset-that-has-been-manually-downloaded#:~:text=1%2018%2029-,Comments,another%20location%20to%20Your%20liking.)
-    2. Place the file in the `LA2-MNIST/data/` directory.
-  - Example results:  
-    | Model    | Accuracy | Precision | Recall | F1-score |
-    |----------|----------|-----------|--------|----------|
-    | Logistic | 0.9127   | 0.9126    | 0.9127 | 0.9124   |
-    | NN       | 0.9773   | 0.9775    | 0.9773 | 0.9773   |
+## Reproduce the CIFAR-10 experiment
 
-- **LA3-Cifar/**  
-  Convolutional Neural Networks for CIFAR-10 image classification.  
-  - Implements baseline MLP, CNN, and CNN with data augmentation.
-  - Includes learning curves, confusion matrices, and class-wise error analysis.
-  - Models trained on 32x32 RGB images across 10 object classes.
-  - Example results:  
-    | Model      | Accuracy | Precision | Recall | F1-score | Parameters |
-    |------------|----------|-----------|--------|----------|-----------|
-    | MLP        | 0.5086   | 0.5171    | 0.5086 | 0.5024   | 1,707,274 |
-    | CNN        | 0.8407   | 0.8397    | 0.8407 | 0.8393   | 816,938   |
-    | CNN + Aug  | 0.8481   | 0.8499    | 0.8481 | 0.8462   | 816,938   |
+Use Python 3.11 or 3.12 with TensorFlow 2.18. The following installs the common packages for a CPU run. See [lab requirements](LA3-Cifar/requirements.txt) for the Metal configuration.
 
-- **SP1-LinearRegression/**  
-  Linear regression assignment, including a Jupyter notebook for data analysis and model training.
+~~~sh
+cd LA3-Cifar
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install tensorflow==2.18.0 numpy scikit-learn matplotlib
+python main.py configure --dataset cifar10
+python main.py train --model cnn_aug --cpu
+python main.py test --model cnn_aug --cpu
+~~~
+
+The figure and results linked above are checked-in coursework results. The dataset preparation step fetches CIFAR-10 before training.
